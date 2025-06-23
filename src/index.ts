@@ -1,0 +1,26 @@
+import 'dotenv/config';
+import cookieParser from 'cookie-parser';
+import cors from 'cors';
+import express from 'express';
+
+import { AppDataSource } from './data-source';
+import { errorMiddleware } from './middleware/error.middleware';
+import router from './router/users';
+
+AppDataSource.initialize()
+  .then(async () => {
+    const app = express();
+    const PORT = process.env.PORT ?? 5001;
+
+    app.use(express.json());
+    app.use(cookieParser());
+    app.use(cors());
+    app.use('/api', router);
+
+    app.use(errorMiddleware);
+
+    app.listen(PORT, () => {
+      console.log(`Express server started on http://localhost:${PORT}`);
+    });
+  })
+  .catch((error) => console.error('Data Source initialization error:', error));
