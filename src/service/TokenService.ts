@@ -53,7 +53,7 @@ export class TokenService {
     }
   }
 
-  async findToken(refreshToken: string) {
+  async findToken(refreshToken: number) {
     return await this.tokenRepo.findOne({ where: { refreshToken } });
   }
 }
