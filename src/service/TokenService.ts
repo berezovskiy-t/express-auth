@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken';
 
+import { env } from '../../env';
 import { AppDataSource } from '../data-source';
 import { RefreshToken } from '../entity/Token';
 import { ITokenPayload } from '../types/token.types';
@@ -8,10 +9,10 @@ export class TokenService {
   private tokenRepo = AppDataSource.getRepository(RefreshToken);
 
   generateTokens(payload: ITokenPayload) {
-    const accessToken = jwt.sign(payload, process.env.JWT_ACCESS_SECRET, {
+    const accessToken = jwt.sign(payload, env.JWT_ACCESS_SECRET, {
       expiresIn: '30m',
     });
-    const refreshToken = jwt.sign(payload, process.env.JWT_REFRESH_SECRET, {
+    const refreshToken = jwt.sign(payload, env.JWT_REFRESH_SECRET, {
       expiresIn: '30d',
     });
     return {
@@ -40,7 +41,7 @@ export class TokenService {
 
   validateAccessToken(token: string): ITokenPayload | null {
     try {
-      return jwt.verify(token, process.env.JWT_ACCESS_SECRET) as ITokenPayload;
+      return jwt.verify(token, env.JWT_ACCESS_SECRET) as ITokenPayload;
     } catch {
       return null;
     }
@@ -48,7 +49,7 @@ export class TokenService {
 
   validateRefreshToken(token: string): ITokenPayload | null {
     try {
-      return jwt.verify(token, process.env.JWT_REFRESH_SECRET) as ITokenPayload;
+      return jwt.verify(token, env.JWT_REFRESH_SECRET) as ITokenPayload;
     } catch {
       return null;
     }

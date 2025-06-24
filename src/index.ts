@@ -4,13 +4,14 @@ import cors from 'cors';
 import express from 'express';
 
 import { AppDataSource } from './data-source';
+import { env } from '../env';
 import { errorMiddleware } from './middleware/error.middleware';
 import router from './router/users';
 
 AppDataSource.initialize()
   .then(async () => {
     const app = express();
-    const PORT = process.env.PORT ?? 5001;
+    const PORT = env.PORT ?? 5001;
 
     app.use(express.json());
     app.use(cookieParser());

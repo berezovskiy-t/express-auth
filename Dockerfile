@@ -11,4 +11,4 @@ RUN npm run build
 
 EXPOSE 5001
 
-CMD ["node", "build/index.js"] 
+CMD ["node", "build/src/index.js"]
