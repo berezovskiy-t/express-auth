@@ -9,6 +9,7 @@
     "experimentalDecorators": true,
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
+    "useDefineForClassFields": false,
     "sourceMap": true,
     "typeRoots": ["./src/types", "./node_modules/@types"]
   },

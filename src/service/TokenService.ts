@@ -24,6 +24,7 @@ export class TokenService {
     const tokenData = await this.tokenRepo.findOne({
       where: { user: { id: userId } },
     });
+
     if (tokenData) {
       tokenData.refreshToken = refreshToken;
       return this.tokenRepo.save(tokenData);
@@ -53,7 +54,7 @@ export class TokenService {
     }
   }
 
-  async findToken(refreshToken: number) {
+  async findToken(refreshToken: string) {
     return await this.tokenRepo.findOne({ where: { refreshToken } });
   }
 }
