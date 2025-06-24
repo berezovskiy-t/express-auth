@@ -21,6 +21,8 @@
     "eslint-plugin-prettier": "^5.5.0",
     "eslint-plugin-security": "^3.0.1",
     "globals": "^16.2.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.2",
     "prettier": "^3.5.3",
     "ts-node": "^10.9.2",
     "typescript": "^5.8.2",
@@ -51,6 +53,18 @@
     "typeorm": "typeorm-ts-node-commonjs",
     "lint": "eslint \"src/**/*.{ts,js}\"",
     "lint:fix": "eslint --fix \"src/**/*.{ts,js}\"",
-    "format": "prettier --write \"src/**/*.{ts,js,json,md}\""
+    "format": "prettier --write \"src/**/*.{ts,js,json,md}\"",
+    "type-check": "tsc --noEmit",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,js}": [
+      "npm run type-check",
+      "npm run lint",
+      "npm run format"
+    ],
+    "*.{json,md}": [
+      "npm run format"
+    ]
   }
 }
