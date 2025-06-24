@@ -1,7 +1,7 @@
-import { NextFunction, Request, Response } from 'express';
+import {NextFunction, Request, Response} from 'express';
 
-import { AppDataSource } from '../data-source';
-import { User } from '../entity/User';
+import {AppDataSource} from '../data-source';
+import {User} from '../entity/User';
 import UserService from '../service/UserService';
 
 class UserController {
@@ -80,11 +80,19 @@ class UserController {
   }
 
   async users(req: Request, res: Response, next: NextFunction) {
+
+
     try {
       const userList = await UserService.getUsers();
+
+
       res.json(userList);
       return;
     } catch (err) {
+
+
+
+
       next(err);
     }
   }
