@@ -15,7 +15,12 @@ AppDataSource.initialize()
 
     app.use(express.json());
     app.use(cookieParser());
-    app.use(cors());
+    app.use(
+      cors({
+        origin: env.CLIENT_URL,
+        credentials: true,
+      }),
+    );
     app.use('/api', router);
 
     app.use(errorMiddleware);
