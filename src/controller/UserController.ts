@@ -1,5 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 
+import { env } from '../../env';
 import { AppDataSource } from '../data-source';
 import { User } from '../entity/User';
 import UserService from '../service/UserService';
@@ -58,7 +59,7 @@ class UserController {
     try {
       const activationLink = req.params.link;
       await UserService.activate(activationLink);
-      return res.redirect(process.env.CLIENT_URL);
+      return res.redirect(env.CLIENT_URL);
     } catch (err) {
       next(err);
     }
@@ -82,6 +83,7 @@ class UserController {
   async users(req: Request, res: Response, next: NextFunction) {
     try {
       const userList = await UserService.getUsers();
+
       res.json(userList);
       return;
     } catch (err) {

@@ -18,10 +18,14 @@ export class UserDto {
   email: string;
   id: number;
   isActivated: boolean;
+  firstName: string;
+  lastName: string;
 
   constructor(user) {
     this.email = user.email;
     this.id = user.id;
     this.isActivated = user.isActivated;
+    this.firstName = user.firstName;
+    this.lastName = user.lastName;
   }
 }

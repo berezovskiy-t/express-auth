@@ -1,0 +1,37 @@
+image: node:20
+
+stages:
+  - install
+  - linting
+  - type_check
+
+cache:
+  key:
+    files:
+      - package-lock.json
+  paths:
+    - node_modules/
+
+install_dependencies:
+  stage: install
+  script:
+    - npm install
+
+lint:
+  stage: linting
+  script:
+    - npm run lint
+  needs:
+    - install_dependencies
+
+format_check:
+  stage: linting
+  script:
+    - npm run format-check
+  needs:
+    - install_dependencies
+
+type_check:
+  stage: type_check
+  script:
+    - npm run type-check

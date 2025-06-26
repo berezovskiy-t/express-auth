@@ -42,7 +42,8 @@
     "pg": "^8.14.1",
     "reflect-metadata": "^0.2.2",
     "typeorm": "0.3.25",
-    "uuid": "^11.1.0"
+    "uuid": "^11.1.0",
+    "zod": "^3.25.67"
   },
   "scripts": {
     "dev:up": "docker-compose up --build",
@@ -55,16 +56,7 @@
     "lint:fix": "eslint --fix \"src/**/*.{ts,js}\"",
     "format": "prettier --write \"src/**/*.{ts,js,json,md}\"",
     "type-check": "tsc --noEmit",
+    "format-check": "prettier --check \"src/**/*.{ts,js,json,md}\"",
     "prepare": "husky"
-  },
-  "lint-staged": {
-    "*.{ts,js}": [
-      "npm run type-check",
-      "npm run lint",
-      "npm run format"
-    ],
-    "*.{json,md}": [
-      "npm run format"
-    ]
   }
 }

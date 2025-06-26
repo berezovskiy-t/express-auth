@@ -1,6 +1,7 @@
 import bcrypt from 'bcrypt';
 import { v4 as uuidv4 } from 'uuid';
 
+import { env } from '../../env';
 import { AppDataSource } from '../data-source';
 import MailService from './MailService';
 import TokenService from './TokenService';
@@ -36,7 +37,7 @@ class UserService {
 
     await MailService.sendActivationMail(
       email,
-      `${process.env.API_URL}/api/activate/${activationLink}`,
+      `${env.API_URL}/api/activate/${activationLink}`,
     );
 
     return this._getTokensForUser(user);
